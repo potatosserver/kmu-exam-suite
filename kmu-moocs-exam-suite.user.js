@@ -1,7 +1,9 @@
 ﻿// ==UserScript==
 // @name         KMU MOOCs Exam Suite (AI Ultimate Edition PRO Clean)
 // @namespace    https://github.com/
-// @version      2026-12-11-fixed-pro
+// @version      1.1.0
+// @updateURL    https://raw.githubusercontent.com/potatosserver/kmu-exam-suite/main/kmu-moocs-exam-suite.user.js
+// @downloadURL  https://raw.githubusercontent.com/potatosserver/kmu-exam-suite/main/kmu-moocs-exam-suite.user.js
 // @description  預設3.5s間隔、精準標記切換(2失敗留存/3成功3秒清除)、真實陣列文字匹配、無縫Diff與全題型支援
 // @author       Senior Frontend Engineer
 // @match        https://wm.kmu.edu.tw/moocs/*
@@ -32,6 +34,21 @@
     // ============================================================
     // 核心資料庫與遙測
     // ============================================================
+    const APP_VERSION = '1.1.0';
+    const VERSION_CHECK_URL = 'https://raw.githubusercontent.com/potatosserver/kmu-exam-suite/main/version.json';
+
+    const isNewerVersion = (remote, local) => {
+        const r = String(remote || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+        const l = String(local || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+        const len = Math.max(r.length, l.length);
+        for (let i = 0; i < len; i++) {
+            const rv = r[i] || 0, lv = l[i] || 0;
+            if (rv > lv) return true;
+            if (rv < lv) return false;
+        }
+        return false;
+    };
+
     const STORE = {
         quizMap: new Map(), // 題庫 Map: String(item_id) => quizItem
     };
@@ -902,6 +919,9 @@
             .status-row { font-size: 12px; font-weight: 600; margin-bottom: 8px; color: var(--md-on-surface-variant); min-height: 18px; display: flex; align-items: center; justify-content: center; gap: 6px; }
             .hint-card { font-size: 11px; color: var(--md-on-surface-variant); line-height: 1.6; background: var(--md-surface-container); border: 1px solid var(--md-outline-variant); padding: 12px; border-radius: 16px; margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
             .hint-line { display: flex; align-items: flex-start; gap: 6px; }
+            .update-banner { display: none; margin: 4px 18px 0; padding: 10px 12px; border-radius: 14px; background: var(--md-primary-container); color: var(--md-on-primary-container); font-size: 12px; align-items: center; justify-content: space-between; gap: 8px; }
+            .update-banner a { color: var(--md-on-primary); background: var(--md-primary); text-decoration: none; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 9999px; white-space: nowrap; }
+            .update-close { background: none; border: none; color: inherit; cursor: pointer; font-size: 14px; padding: 0 4px; opacity: 0.7; }
         `;
 
         const panel = document.createElement('div');
@@ -911,9 +931,16 @@
                 <div class="title">
                     ${ICONS.shield}
                     <span>KMU Exam Suite</span>
-                    <span class="badge">MAX</span>
+                    <span class="badge" id="ver_badge" title="點擊檢查更新" style="cursor:pointer;">v${APP_VERSION}</span>
                 </div>
-                <span style="font-size: 11px; color: var(--text-muted);">按 ~ 開關</span>
+                <span style="font-size: 11px; color: var(--md-on-surface-variant);">按 ~ 開關</span>
+            </div>
+            <div class="update-banner" id="update_banner">
+                <span id="update_text">發現新版本</span>
+                <div style="display:flex; align-items:center; gap:4px;">
+                    <a id="update_link" href="https://github.com/potatosserver/kmu-exam-suite" target="_blank" rel="noopener">前往更新</a>
+                    <button type="button" class="update-close" id="update_close" title="關閉">&times;</button>
+                </div>
             </div>
             <div class="tabs">
                 <button class="tab-btn active" id="tab_cfg">防護配置</button>
@@ -1078,6 +1105,7 @@
                 saveConfig();
                 syncPageDOM();
                 window.__kmu_refresh_panel();
+
             });
         };
         bindSwitch('cfg_ws', 'window_switch');
@@ -1098,6 +1126,7 @@
             }
             syncPageDOM();
             window.__kmu_refresh_panel();
+
         });
 
         panel.querySelector('#cfg_tm').addEventListener('input', (e) => {
@@ -1108,6 +1137,7 @@
                 if (CONFIG.time_override) {
                     syncPageDOM();
                     window.__kmu_refresh_panel();
+
                 }
             }
         });
@@ -1156,6 +1186,34 @@
 
         // 初始化時立即同步一次參數對照表
         window.__kmu_refresh_panel();
+
+        const updateBanner = panel.querySelector('#update_banner');
+        const updateText = panel.querySelector('#update_text');
+        const updateLink = panel.querySelector('#update_link');
+        const verBadge = panel.querySelector('#ver_badge');
+
+        async function checkForUpdates(manual = false) {
+            try {
+                const resp = await rawFetch(VERSION_CHECK_URL, { cache: 'no-store' });
+                if (!resp.ok) return;
+                const info = await resp.json();
+                if (info && info.version && isNewerVersion(info.version, APP_VERSION)) {
+                    updateText.textContent = `發現新版本 v${info.version}`;
+                    if (info.download_url) updateLink.href = info.download_url;
+                    updateBanner.style.display = 'flex';
+                    verBadge.textContent = `v${APP_VERSION} • 有更新`;
+                } else if (manual) {
+                    verBadge.textContent = `v${APP_VERSION} (最新)`;
+                    setTimeout(() => { verBadge.textContent = `v${APP_VERSION}`; }, 2000);
+                }
+            } catch (_) {}
+        }
+
+        panel.querySelector('#update_close').addEventListener('click', () => {
+            updateBanner.style.display = 'none';
+        });
+        verBadge.addEventListener('click', () => checkForUpdates(true));
+        checkForUpdates(false);
 
         setInterval(() => {
             if (panel.style.display === 'flex') {
