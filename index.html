@@ -229,14 +229,17 @@
           </div>
           <div class="step">
             <div class="step-num">2</div>
-            <h3>一鍵安裝腳本</h3>
-            <p>點擊上方「安裝 / 下載腳本 (.user.js)」，在彈出的管理器頁面點選「確認安裝」。</p>
+            <h3>開啟「允許使用者指令碼」</h3>
+            <p>前往 <button type="button" class="kbd copy-ext-btn" style="cursor:pointer; color:var(--md-primary); font-weight:700;" title="點擊複製網址">chrome://extensions/</button>，點開 Tampermonkey「詳細資料」→ 開啟<strong>「允許使用者指令碼」</strong>（或開發人員模式）。</p>
           </div>
           <div class="step">
             <div class="step-num">3</div>
-            <h3>自動啟用</h3>
-            <p>開啟 KMU MOOCs 測驗頁面即自動載入，按 <span class="kbd">~</span> 開關懸浮面板。</p>
+            <h3>一鍵安裝並啟用</h3>
+            <p>點擊上方「安裝 / 下載腳本 (.user.js)」確認安裝後，開啟 KMU MOOCs 頁面即可按 <span class="kbd">~</span> 開關面板。</p>
           </div>
+        </div>
+        <div class="note">
+          <strong>重要提示：</strong>新版 Chrome 若未開啟「允許使用者指令碼」，Tampermonkey 腳本會無法注入執行。
         </div>
       </div>
 
@@ -792,14 +795,13 @@
       await navigator.clipboard.writeText(uri);
       statusMsg.textContent = '已複製書籤程式碼到剪貼簿！';
     });
-    const copyExtBtn = document.getElementById('copy_ext_url');
-    if (copyExtBtn) {
-      copyExtBtn.addEventListener('click', async () => {
+    document.querySelectorAll('#copy_ext_url, .copy-ext-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
         await navigator.clipboard.writeText('chrome://extensions/');
-        copyExtBtn.textContent = '已複製 chrome://extensions/';
-        setTimeout(() => { copyExtBtn.textContent = 'chrome://extensions/'; }, 2000);
+        btn.textContent = '已複製 chrome://extensions/';
+        setTimeout(() => { btn.textContent = 'chrome://extensions/'; }, 2000);
       });
-    }
+    });
     const modeBtns = document.querySelectorAll('#mode_switcher .mode-btn');
     modeBtns.forEach(btn => {
       btn.addEventListener('click', () => {

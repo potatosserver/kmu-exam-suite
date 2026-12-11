@@ -42,8 +42,8 @@
 
 ### 方式三：Tampermonkey（油猴）/ Violentmonkey（暴力猴）`推薦 • 穩定`
 1. 在瀏覽器安裝 [Tampermonkey（Chrome 商店）](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo) 或 Violentmonkey。
-2. 匯入／安裝本專案的 [`kmu-moocs-exam-suite.user.js`](./kmu-moocs-exam-suite.user.js)。
-3. 開啟 KMU MOOCs 測驗頁面即自動啟用，按 `~` 開關面板。
+2. 前往 `chrome://extensions/` → 點開 Tampermonkey **「詳細資料」** → 開啟 **「允許使用者指令碼」**（新版 Chrome 必做，否則腳本不會執行）。
+3. 匯入／安裝本專案的 [`kmu-moocs-exam-suite.user.js`](./kmu-moocs-exam-suite.user.js)，開啟 KMU MOOCs 測驗頁面即自動啟用，按 `~` 開關面板。
 
 ### 方式四：離線封裝包（`.crx`）`免解壓 • Edge 適用`
 1. 下載 [**kmu-exam-suite-extension.crx**](./downloads/kmu-exam-suite-extension.crx) 並拖曳至擴充功能頁面安裝。
