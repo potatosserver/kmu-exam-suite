@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "download_url": "https://github.com/potatosserver/kmu-exam-suite",
   "userscript_url": "https://raw.githubusercontent.com/potatosserver/kmu-exam-suite/main/kmu-moocs-exam-suite.user.js",
-  "notes": "新增自動版本更新偵測與面板更新提示"
+  "notes": "修復參數對照未過濾非考卷端點與無覆寫項目時的顯示狀態"
 }

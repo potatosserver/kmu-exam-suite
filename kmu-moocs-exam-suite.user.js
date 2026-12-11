@@ -1,7 +1,7 @@
 ﻿// ==UserScript==
 // @name         KMU MOOCs Exam Suite (AI Ultimate Edition PRO Clean)
 // @namespace    https://github.com/
-// @version      1.1.0
+// @version      1.1.1
 // @updateURL    https://raw.githubusercontent.com/potatosserver/kmu-exam-suite/main/kmu-moocs-exam-suite.user.js
 // @downloadURL  https://raw.githubusercontent.com/potatosserver/kmu-exam-suite/main/kmu-moocs-exam-suite.user.js
 // @description  預設3.5s間隔、精準標記切換(2失敗留存/3成功3秒清除)、真實陣列文字匹配、無縫Diff與全題型支援
@@ -34,7 +34,7 @@
     // ============================================================
     // 核心資料庫與遙測
     // ============================================================
-    const APP_VERSION = '1.1.0';
+    const APP_VERSION = '1.1.1';
     const VERSION_CHECK_URL = 'https://raw.githubusercontent.com/potatosserver/kmu-exam-suite/main/version.json';
 
     const isNewerVersion = (remote, local) => {
@@ -210,6 +210,8 @@
 
     function saveRawSnapshot(data) {
         if (!data || typeof data !== 'object') return;
+        const hasExamConfig = 'window_switch' in data || 'overtime' in data || 'answer_time' in data || 'limit_minutes_submit' in data;
+        if (!hasExamConfig) return;
         const incomingKey = getExamKey(data);
         const currentKey = getExamKey(rawSnapshot);
         if (!rawSnapshot || (incomingKey && incomingKey !== currentKey)) {
@@ -1175,6 +1177,7 @@
             const activeDiffs = computeActiveDiffs();
 
             if (activeDiffs.size === 0) {
+                empty.textContent = rawSnapshot ? '已截獲考卷參數，目前無需覆寫項目' : '尚未截獲考卷參數';
                 empty.style.display = 'block'; table.style.display = 'none'; return;
             }
 

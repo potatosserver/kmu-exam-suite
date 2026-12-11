@@ -23,7 +23,7 @@
     // ============================================================
     // 核心資料庫與遙測
     // ============================================================
-    const APP_VERSION = '1.1.0';
+    const APP_VERSION = '1.1.1';
     const VERSION_CHECK_URL = 'https://raw.githubusercontent.com/potatosserver/kmu-exam-suite/main/version.json';
 
     const isNewerVersion = (remote, local) => {
@@ -199,6 +199,8 @@
 
     function saveRawSnapshot(data) {
         if (!data || typeof data !== 'object') return;
+        const hasExamConfig = 'window_switch' in data || 'overtime' in data || 'answer_time' in data || 'limit_minutes_submit' in data;
+        if (!hasExamConfig) return;
         const incomingKey = getExamKey(data);
         const currentKey = getExamKey(rawSnapshot);
         if (!rawSnapshot || (incomingKey && incomingKey !== currentKey)) {
@@ -920,9 +922,16 @@
                 <div class="title">
                     ${ICONS.shield}
                     <span>KMU Exam Suite</span>
-                    <span class="badge">MAX</span>
+                    <span class="badge" id="ver_badge" title="點擊檢查更新" style="cursor:pointer;">v${APP_VERSION}</span>
                 </div>
-                <span style="font-size: 11px; color: var(--text-muted);">按 ~ 開關</span>
+                <span style="font-size: 11px; color: var(--md-on-surface-variant);">按 ~ 開關</span>
+            </div>
+            <div class="update-banner" id="update_banner">
+                <span id="update_text">發現新版本</span>
+                <div style="display:flex; align-items:center; gap:4px;">
+                    <a id="update_link" href="https://github.com/potatosserver/kmu-exam-suite" target="_blank" rel="noopener">前往更新</a>
+                    <button type="button" class="update-close" id="update_close" title="關閉">&times;</button>
+                </div>
             </div>
             <div class="tabs">
                 <button class="tab-btn active" id="tab_cfg">防護配置</button>
@@ -1157,6 +1166,7 @@
             const activeDiffs = computeActiveDiffs();
 
             if (activeDiffs.size === 0) {
+                empty.textContent = rawSnapshot ? '已截獲考卷參數，目前無需覆寫項目' : '尚未截獲考卷參數';
                 empty.style.display = 'block'; table.style.display = 'none'; return;
             }
 
