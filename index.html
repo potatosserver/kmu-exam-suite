@@ -179,7 +179,7 @@
         <div class="step">
           <div class="step-num">2</div>
           <h3>開啟擴充功能頁</h3>
-          <p>在 Chrome 網址列輸入 <span class="kbd">chrome://extensions/</span> 前往管理頁面，並開啟右上角「開發人員模式」。</p>
+          <p>在 Chrome 網址列輸入 <button type="button" id="copy_ext_url" class="kbd" style="cursor:pointer; color:var(--md-primary); font-weight:700;" title="點擊複製網址">chrome://extensions/</button> 前往管理頁面，並開啟右上角「開發人員模式」。</p>
         </div>
         <div class="step">
           <div class="step-num">3</div>
@@ -680,6 +680,14 @@
       await navigator.clipboard.writeText(uri);
       statusMsg.textContent = '已複製書籤程式碼到剪貼簿！';
     });
+    const copyExtBtn = document.getElementById('copy_ext_url');
+    if (copyExtBtn) {
+      copyExtBtn.addEventListener('click', async () => {
+        await navigator.clipboard.writeText('chrome://extensions/');
+        copyExtBtn.textContent = '已複製 chrome://extensions/';
+        setTimeout(() => { copyExtBtn.textContent = 'chrome://extensions/'; }, 2000);
+      });
+    }
   </script>
 </body>
 </html>
