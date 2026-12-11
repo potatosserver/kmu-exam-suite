@@ -34,10 +34,11 @@
 
 > **注意**：書籤版為手動觸發，無法攔截點擊前已完成的初始考卷 API 封包；建議優先使用 Chrome 擴充功能版。
 
-### 方式二：Chrome 擴充功能（推薦）
-1. 直接下載擴充功能安裝包：[**kmu-exam-suite-extension.zip**](./downloads/kmu-exam-suite-extension.zip) 並解壓縮（或使用本專案的 `kmu-exam-suite-extension` 資料夾）。
+### 方式二：Chrome 擴充功能（推薦 • 免解壓縮）
+1. 直接下載封裝好的擴充安裝包：[**kmu-exam-suite-extension.crx**](./downloads/kmu-exam-suite-extension.crx)（免解壓縮）。
 2. 在 Chrome 開啟 `chrome://extensions/`，開啟右上角 **「開發人員模式」**。
-3. 點選 **「載入未封裝項目」**，選擇解壓縮後的 `kmu-exam-suite-extension` 資料夾即可。
+3. 將下載的 `.crx` 檔案**直接拖曳進擴充功能頁面**，點擊「新增擴充功能」即可完成。
+> 若瀏覽器環境無法拖曳 `.crx`，也可改下載備用壓縮檔 [**kmu-exam-suite-extension.zip**](./downloads/kmu-exam-suite-extension.zip) 解壓後「載入未封裝項目」。
 
 ### 方式三：Tampermonkey / Violentmonkey
 將 `kmu-moocs-exam-suite.user.js` 匯入使用者腳本管理器即可。
