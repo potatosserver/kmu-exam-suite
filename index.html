@@ -159,22 +159,22 @@
     </section>
 
     <section class="card">
-      <h2>Chrome 擴充功能（推薦 • 免解壓縮）</h2>
+      <h2>Chrome 擴充功能（推薦）</h2>
       <p style="margin:0 0 16px; color:var(--md-on-surface-variant); font-size:14px;">開頁即自動注入，可完整攔截初始考卷 API 封包與說明頁參數。</p>
       <div style="margin-bottom: 18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
-        <a class="drag-btn" href="./downloads/kmu-exam-suite-extension.crx" download="kmu-exam-suite-extension.crx" style="cursor:pointer;">
+        <a class="drag-btn" href="./downloads/kmu-exam-suite-extension.zip" download="kmu-exam-suite-extension.zip" style="cursor:pointer;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>下載 Chrome 擴充安裝包 (.crx)</span>
+          <span>下載 Chrome 擴充功能 (.zip)</span>
         </a>
-        <a class="copy-btn" href="./downloads/kmu-exam-suite-extension.zip" download="kmu-exam-suite-extension.zip" style="text-decoration:none;">
-          <span>備用下載 (.zip)</span>
+        <a class="copy-btn" href="./downloads/kmu-exam-suite-extension.crx" download="kmu-exam-suite-extension.crx" style="text-decoration:none;">
+          <span>Edge / 離線安裝包 (.crx)</span>
         </a>
       </div>
       <div class="grid">
         <div class="step">
           <div class="step-num">1</div>
-          <h3>下載 .crx 安裝包</h3>
-          <p>點擊上方按鈕下載 <span class="kbd">kmu-exam-suite-extension.crx</span>（無需解壓縮）。</p>
+          <h3>下載並解壓縮</h3>
+          <p>點擊上方按鈕下載 <span class="kbd">kmu-exam-suite-extension.zip</span> 並解壓縮成資料夾。</p>
         </div>
         <div class="step">
           <div class="step-num">2</div>
@@ -183,9 +183,12 @@
         </div>
         <div class="step">
           <div class="step-num">3</div>
-          <h3>拖曳直接安裝</h3>
-          <p>將下載的 <span class="kbd">.crx</span> 檔案直接拖曳進擴充功能頁面，點擊「新增擴充功能」即可完成。</p>
+          <h3>載入未封裝項目</h3>
+          <p>點擊左上角「載入未封裝項目」，選擇解壓縮後的資料夾即可完成安裝。</p>
         </div>
+      </div>
+      <div class="note">
+        <strong>為什麼建議用 .zip？</strong>Chrome 穩定版會自動停用所有非線上商店上架的 <code>.crx</code> 檔案（「無法驗證來源」），使用「載入未封裝項目」即可正常啟用且不會出現安全警告。
       </div>
     </section>
 
