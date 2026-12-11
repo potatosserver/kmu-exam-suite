@@ -51,6 +51,14 @@
 
 ---
 
+## 取得 Gemini API 金鑰（AI 自動作答必備）
+
+1. 前往 [**Google AI Studio API Keys**](https://aistudio.google.com/api-keys) 並登入 Google 帳號。
+2. 點擊右上角 **「Create API key」**，選擇或建立專案後即可免費生成金鑰。
+3. 複製 `AIzaSy...` 開頭的金鑰，在測驗頁面按 `~` 開啟面板 → 切換至 **「自動作答 (AI)」** 分頁貼上即可（金鑰僅儲存於您的瀏覽器本機 `localStorage`）。
+
+---
+
 ## 快捷鍵與設定
 
 | 操作 | 說明 |
