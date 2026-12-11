@@ -40,7 +40,7 @@
 3. 點選左上角 **「載入未封裝項目」**，選擇解壓縮後的 `kmu-exam-suite-extension` 資料夾即可。
 > **說明**：Chrome 穩定版會強制停用非線上商店的 `.crx`（「無法驗證來源」），因此建議使用 `.zip` 載入未封裝項目；若使用 Edge 或支援離線 CRX 的瀏覽器，可下載 [**kmu-exam-suite-extension.crx**](./downloads/kmu-exam-suite-extension.crx)。
 
-### 方式三：Tampermonkey（油猴）`推薦 • 穩定`
+### 方式三：Tampermonkey（篡改猴）`推薦 • 穩定`
 1. 在瀏覽器安裝 [Tampermonkey（Chrome 商店）](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo)。
 2. 前往 `chrome://extensions/` → 點開 Tampermonkey **「詳細資料」** → 開啟 **「允許使用者指令碼」**（新版 Chrome 必做，否則腳本不會執行）。
 3. 匯入／安裝本專案的 [`kmu-moocs-exam-suite.user.js`](./kmu-moocs-exam-suite.user.js)，開啟 KMU MOOCs 測驗頁面即自動啟用，按 `~` 開關面板。
