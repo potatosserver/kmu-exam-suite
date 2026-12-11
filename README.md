@@ -40,8 +40,14 @@
 3. 點選左上角 **「載入未封裝項目」**，選擇解壓縮後的 `kmu-exam-suite-extension` 資料夾即可。
 > **說明**：Chrome 穩定版會強制停用非線上商店的 `.crx`（「無法驗證來源」），因此建議使用 `.zip` 載入未封裝項目；若使用 Edge 或支援離線 CRX 的瀏覽器，可下載 [**kmu-exam-suite-extension.crx**](./downloads/kmu-exam-suite-extension.crx)。
 
-### 方式三：Tampermonkey / Violentmonkey
-將 `kmu-moocs-exam-suite.user.js` 匯入使用者腳本管理器即可。
+### 方式三：Violentmonkey（暴力猴）/ Tampermonkey（油猴）`推薦 • 穩定`
+1. 在瀏覽器安裝 [Violentmonkey（暴力猴）](https://violentmonkey.github.io/) 或 Tampermonkey。
+2. 匯入／安裝本專案的 [`kmu-moocs-exam-suite.user.js`](./kmu-moocs-exam-suite.user.js)。
+3. 開啟 KMU MOOCs 測驗頁面即自動啟用，按 `~` 開關面板。
+
+### 方式四：離線封裝包（`.crx`）`免解壓 • Edge 適用`
+1. 下載 [**kmu-exam-suite-extension.crx**](./downloads/kmu-exam-suite-extension.crx) 並拖曳至擴充功能頁面安裝。
+> **「無法驗證來源 / 不安全」原因與解法**：Chrome 穩定版基於安全政策，會強制停用所有非 Chrome Web Store 上架的 `.crx` 檔案。使用 `kmu-exam-suite-extension.zip` 解壓縮後，在 `chrome://extensions/`（開發人員模式）點選「載入未封裝項目」，即可正常啟用且不會出現停用警告。
 
 ---
 

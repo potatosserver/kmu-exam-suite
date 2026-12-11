@@ -116,6 +116,39 @@
       background: var(--md-primary-container); color: var(--md-on-primary-container);
       font-size: 13px;
     }
+    .note-warn {
+      margin-top: 16px; padding: 14px 18px; border-radius: 16px;
+      background: rgba(239, 68, 68, 0.12); color: #b91c1c;
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      font-size: 13px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .note-warn { background: rgba(248, 113, 113, 0.16); color: #fecaca; border-color: rgba(248, 113, 113, 0.3); }
+    }
+    .mode-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px; margin-bottom: 22px;
+    }
+    .mode-btn {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+      padding: 14px 16px; border-radius: 18px; cursor: pointer; text-align: left;
+      background: var(--md-surface-container); color: var(--md-on-surface);
+      border: 1.5px solid var(--md-outline-variant); transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .mode-btn:hover { filter: brightness(0.97); }
+    .mode-btn.active {
+      background: var(--md-primary-container); color: var(--md-on-primary-container);
+      border-color: var(--md-primary);
+    }
+    .mode-title { font-weight: 700; font-size: 14px; }
+    .mode-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 9999px;
+      background: rgba(120, 124, 140, 0.14); color: var(--md-on-surface-variant);
+    }
+    .mode-btn.active .tag { background: var(--md-primary); color: var(--md-on-primary); }
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; }
   </style>
 </head>
 <body>
@@ -135,60 +168,136 @@
     </section>
 
     <section class="card">
-      <h2>3 步驟完成安裝</h2>
-      <div class="grid">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h3>顯示書籤列</h3>
-          <p>在 Chrome 按下 <span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">B</span>（Mac 為 <span class="kbd">Cmd</span> + <span class="kbd">Shift</span> + <span class="kbd">B</span>）開啟書籤列。</p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h3>拖曳按鈕安裝</h3>
-          <p>按住上方的「KMU Exam Suite」按鈕，直接拖曳放進書籤列即可完成安裝。</p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <h3>進入平台啟用</h3>
-          <p>在進入測驗說明頁或作答頁前點擊書籤，並按 <span class="kbd">~</span> 開關懸浮面板。</p>
-        </div>
+      <h2>選擇安裝方式</h2>
+      <div class="mode-grid" id="mode_switcher">
+        <button type="button" class="mode-btn active" data-mode="bookmarklet">
+          <span class="mode-title">書籤式腳本</span>
+          <span class="mode-tags"><span class="tag">最快速</span><span class="tag">免安裝</span></span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="userscript">
+          <span class="mode-title">暴力猴 / 油猴腳本</span>
+          <span class="mode-tags"><span class="tag">推薦</span><span class="tag">穩定</span></span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="unpacked">
+          <span class="mode-title">擴充功能（未封裝 .zip）</span>
+          <span class="mode-tags"><span class="tag">最穩定</span><span class="tag">零警告</span></span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="crx">
+          <span class="mode-title">離線封裝包（.crx）</span>
+          <span class="mode-tags"><span class="tag">免解壓</span><span class="tag">Edge 適用</span></span>
+        </button>
       </div>
-      <div class="note">
-        <strong>提醒：</strong>書籤版是在頁面載入後手動點擊觸發，無法攔截點擊前已完成的初始考卷 API 封包。若需要開頁即自動攔截，建議改用 Chrome 擴充功能版。
-      </div>
-    </section>
 
-    <section class="card">
-      <h2>Chrome 擴充功能（推薦）</h2>
-      <p style="margin:0 0 16px; color:var(--md-on-surface-variant); font-size:14px;">開頁即自動注入，可完整攔截初始考卷 API 封包與說明頁參數。</p>
-      <div style="margin-bottom: 18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
-        <a class="drag-btn" href="./downloads/kmu-exam-suite-extension.zip" download="kmu-exam-suite-extension.zip" style="cursor:pointer;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>下載 Chrome 擴充功能 (.zip)</span>
-        </a>
-        <a class="copy-btn" href="./downloads/kmu-exam-suite-extension.crx" download="kmu-exam-suite-extension.crx" style="text-decoration:none;">
-          <span>Edge / 離線安裝包 (.crx)</span>
-        </a>
-      </div>
-      <div class="grid">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h3>下載並解壓縮</h3>
-          <p>點擊上方按鈕下載 <span class="kbd">kmu-exam-suite-extension.zip</span> 並解壓縮成資料夾。</p>
+      <div id="panel_bookmarklet" class="mode-panel active">
+        <div class="grid">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>顯示書籤列</h3>
+            <p>在 Chrome 按下 <span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">B</span>（Mac 為 <span class="kbd">Cmd</span> + <span class="kbd">Shift</span> + <span class="kbd">B</span>）開啟書籤列。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>拖曳按鈕安裝</h3>
+            <p>按住最上方的「KMU Exam Suite」按鈕，直接拖曳放進書籤列即可完成安裝。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>進入平台啟用</h3>
+            <p>在進入測驗說明頁或作答頁前點擊書籤，並按 <span class="kbd">~</span> 開關懸浮面板。</p>
+          </div>
         </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h3>開啟擴充功能頁</h3>
-          <p>在 Chrome 網址列輸入 <button type="button" id="copy_ext_url" class="kbd" style="cursor:pointer; color:var(--md-primary); font-weight:700;" title="點擊複製網址">chrome://extensions/</button> 前往管理頁面，並開啟右上角「開發人員模式」。</p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <h3>載入未封裝項目</h3>
-          <p>點擊左上角「載入未封裝項目」，選擇解壓縮後的資料夾即可完成安裝。</p>
+        <div class="note">
+          <strong>提醒：</strong>書籤版是在頁面載入後手動點擊觸發，無法攔截點擊前已完成的初始考卷 API 封包。若需要開頁即自動攔截，建議切換上方「暴力猴 / 油猴腳本」或「擴充功能（未封裝 .zip）」。
         </div>
       </div>
-      <div class="note">
-        <strong>為什麼建議用 .zip？</strong>Chrome 穩定版會自動停用所有非線上商店上架的 <code>.crx</code> 檔案（「無法驗證來源」），使用「載入未封裝項目」即可正常啟用且不會出現安全警告。
+
+      <div id="panel_userscript" class="mode-panel">
+        <p style="margin:0 0 16px; color:var(--md-on-surface-variant); font-size:14px;">開頁即自動執行，支援自動更新與跨瀏覽器（Chrome / Edge / Firefox），穩定度高。</p>
+        <div style="margin-bottom: 18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+          <a class="drag-btn" href="./kmu-moocs-exam-suite.user.js" style="cursor:pointer;">
+            <span>安裝 / 下載腳本 (.user.js)</span>
+          </a>
+          <a class="copy-btn" href="https://violentmonkey.github.io/" target="_blank" rel="noopener" style="text-decoration:none;">
+            <span>下載 Violentmonkey 暴力猴</span>
+          </a>
+        </div>
+        <div class="grid">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>安裝腳本管理器</h3>
+            <p>先在瀏覽器安裝 <strong>Violentmonkey（暴力猴）</strong> 或 <strong>Tampermonkey（油猴）</strong>。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>一鍵安裝腳本</h3>
+            <p>點擊上方「安裝 / 下載腳本 (.user.js)」，在彈出的管理器頁面點選「確認安裝」。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>自動啟用</h3>
+            <p>開啟 KMU MOOCs 測驗頁面即自動載入，按 <span class="kbd">~</span> 開關懸浮面板。</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel_unpacked" class="mode-panel">
+        <p style="margin:0 0 16px; color:var(--md-on-surface-variant); font-size:14px;">獨立於腳本管理器之外，開頁即自動注入，Chrome 穩定版完全相容且不會出現安全警告。</p>
+        <div style="margin-bottom: 18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+          <a class="drag-btn" href="./downloads/kmu-exam-suite-extension.zip" download="kmu-exam-suite-extension.zip" style="cursor:pointer;">
+            <span>下載 Chrome 擴充功能 (.zip)</span>
+          </a>
+        </div>
+        <div class="grid">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>下載並解壓縮</h3>
+            <p>點擊上方按鈕下載 <span class="kbd">kmu-exam-suite-extension.zip</span> 並解壓縮成資料夾。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>開啟擴充功能頁</h3>
+            <p>在 Chrome 網址列輸入 <button type="button" id="copy_ext_url" class="kbd" style="cursor:pointer; color:var(--md-primary); font-weight:700;" title="點擊複製網址">chrome://extensions/</button> 前往管理頁面，並開啟右上角「開發人員模式」。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>載入未封裝項目</h3>
+            <p>點擊左上角「載入未封裝項目」，選擇解壓縮後的資料夾即可完成安裝。</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel_crx" class="mode-panel">
+        <p style="margin:0 0 16px; color:var(--md-on-surface-variant); font-size:14px;">免解壓縮的封裝安裝包，適合 Edge 或支援離線 CRX 的 Chromium 瀏覽器。</p>
+        <div style="margin-bottom: 18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+          <a class="drag-btn" href="./downloads/kmu-exam-suite-extension.crx" download="kmu-exam-suite-extension.crx" style="cursor:pointer;">
+            <span>下載離線封裝包 (.crx)</span>
+          </a>
+          <a class="copy-btn" href="./downloads/kmu-exam-suite-extension.zip" download="kmu-exam-suite-extension.zip" style="text-decoration:none;">
+            <span>改用未封裝 (.zip)</span>
+          </a>
+        </div>
+        <div class="grid">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>下載 .crx 檔案</h3>
+            <p>點擊上方按鈕下載 <span class="kbd">kmu-exam-suite-extension.crx</span>。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>開啟擴充功能頁</h3>
+            <p>前往擴充功能管理頁面並開啟右上角「開發人員模式」。</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>拖曳直接安裝</h3>
+            <p>將 <span class="kbd">.crx</span> 檔案拖曳進頁面，點擊「新增擴充功能」。</p>
+          </div>
+        </div>
+        <div class="note-warn">
+          <strong>「無法驗證來源 / 不安全」原因與解法：</strong><br>
+          Chrome 穩定版基於安全政策，會強制停用所有非 Chrome Web Store 上架的 <code>.crx</code> 檔案。<br>
+          使用 <code>kmu-exam-suite-extension.zip</code> 解壓縮後，在 <code>chrome://extensions/</code>（開發人員模式）點選 <strong>「載入未封裝項目」</strong>，即可正常啟用且不會出現停用警告。
+        </div>
       </div>
     </section>
 
@@ -691,6 +800,16 @@
         setTimeout(() => { copyExtBtn.textContent = 'chrome://extensions/'; }, 2000);
       });
     }
+    const modeBtns = document.querySelectorAll('#mode_switcher .mode-btn');
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        modeBtns.forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.mode-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        const target = document.getElementById('panel_' + btn.dataset.mode);
+        if (target) target.classList.add('active');
+      });
+    });
   </script>
 </body>
 </html>
