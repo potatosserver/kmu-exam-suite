@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f111a"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f292e"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="180" cy="120" r="240" fill="#4f46e5" opacity="0.28"/>
+  <circle cx="1040" cy="510" r="260" fill="#10b981" opacity="0.20"/>
+  <rect x="80" y="95" width="1040" height="440" rx="44" fill="url(#card)" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+  <g transform="translate(150, 185)">
+    <rect width="260" height="260" rx="60" fill="url(#shield)"/>
+    <path d="M130 44 L204 74 V130 C204 178 171 210 130 223 C89 210 56 178 56 130 V74 Z"
+          fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.65)" stroke-width="3"/>
+    <path d="M130 92 C133 116 148 131 172 134 C148 137 133 152 130 176 C127 152 112 137 88 134 C112 131 127 116 130 92 Z"
+          fill="#ffffff"/>
+  </g>
+  <g transform="translate(460, 235)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <rect x="0" y="-42" width="236" height="32" rx="16" fill="rgba(165, 180, 252, 0.18)"/>
+    <text x="16" y="-21" fill="#c7d2fe" font-size="14" font-weight="700" letter-spacing="0.5">MATERIAL DESIGN 3 • KMU</text>
+    <text x="0" y="42" fill="#ffffff" font-size="60" font-weight="800" letter-spacing="-1">KMU Exam Suite</text>
+    <text x="0" y="96" fill="#a1a4b0" font-size="24" font-weight="500">Bookmarklet • Chrome Extension • AI Assistant</text>
+    <text x="0" y="146" fill="#6ee7b7" font-size="18" font-weight="600">github.com/potatosserver/kmu-exam-suite</text>
+  </g>
+</svg>

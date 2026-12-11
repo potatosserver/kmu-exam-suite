@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "KMU MOOCs Exam Suite",
+  "version": 1.0.0,
+  "description": "KMU MOOCs 測驗防護解除、說明頁參數對照與 AI 輔助作答套件",
+  "content_scripts": [
+    {
+      "matches": ["https://wm.kmu.edu.tw/moocs/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
