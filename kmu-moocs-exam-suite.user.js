@@ -1,4 +1,4 @@
-// ==UserScript==
+﻿// ==UserScript==
 // @name         KMU MOOCs Exam Suite (AI Ultimate Edition PRO Clean)
 // @namespace    https://github.com/
 // @version      2026-12-11-fixed-pro
